@@ -1,0 +1,282 @@
+{
+  "waterHeater": {
+    "remote": "https://danikaplumbing.com/wp-content/uploads/2025/12/Tank-water-heaters.webp",
+    "local": "Tank-water-heaters.webp",
+    "alt": "Danika plumber installing a tank water heater in an Everett home"
+  },
+  "drain": {
+    "remote": "https://danikaplumbing.com/wp-content/uploads/2026/03/drain-cleaning.jpeg",
+    "local": "drain-cleaning.jpeg",
+    "alt": "Danika plumber clearing a toilet drain line with a drain machine"
+  },
+  "waterLines": {
+    "remote": "https://danikaplumbing.com/wp-content/uploads/2025/12/water-lines.jpeg",
+    "local": "water-lines.jpeg",
+    "alt": "New copper and PEX water supply lines run through open wall framing"
+  },
+  "van": {
+    "remote": "https://danikaplumbing.com/wp-content/uploads/2021/11/service-truck.png",
+    "local": "service-truck.png",
+    "alt": "Danika Plumbing & Electric service van driven by an emergency plumber"
+  },
+  "project1": {
+    "remote": "https://danikaplumbing.com/wp-content/uploads/2026/10/after-abs-drain-repair-stainless-couplings-everett-wa.jpg",
+    "local": "after-abs-drain-repair-stainless-couplings-everett-wa.jpg",
+    "alt": "New ABS drain section with stainless couplings under an Everett, WA home"
+  },
+  "project2": {
+    "remote": "https://danikaplumbing.com/wp-content/uploads/2026/10/after-new-electric-water-heater-expansion-tank-everett-wa.jpg",
+    "local": "after-new-electric-water-heater-expansion-tank-everett-wa.jpg",
+    "alt": "New Rheem electric water heater with expansion tank in a bedroom closet in Everett, WA"
+  },
+  "project3": {
+    "remote": "https://danikaplumbing.com/wp-content/uploads/2026/09/after-lead-free-ball-valve-replacement-bothell-wa.jpg",
+    "local": "after-lead-free-ball-valve-replacement-bothell-wa.jpg",
+    "alt": "New lead-free brass ball valve replacing a leaking gate valve on a water line in Bothell, WA"
+  },
+  "project4": {
+    "remote": "https://danikaplumbing.com/wp-content/uploads/2026/09/after-copper-water-heater-repipe-marysville-wa.jpg",
+    "local": "after-copper-water-heater-repipe-marysville-wa.jpg",
+    "alt": "Water heater repiped from galvanized to copper with brass fittings in Marysville, WA"
+  },
+  "drainJetting": {
+    "remote": "",
+    "local": "drainJetting.webp",
+    "localOnly": true,
+    "alt": "Illustrative photo of a plumber using high-pressure water equipment to clean a residential drain"
+  },
+  "cameraInspection": {
+    "remote": "",
+    "local": "cameraInspection.webp",
+    "localOnly": true,
+    "alt": "Illustrative photo of a plumber inspecting a drain line with a handheld camera monitor"
+  },
+  "waterHeaterTech": {
+    "remote": "",
+    "local": "waterHeaterTech.webp",
+    "localOnly": true,
+    "alt": "Illustrative photo of a plumber checking a residential water heater"
+  },
+  "drainSnake": {
+    "remote": "",
+    "local": "drainSnake.webp",
+    "localOnly": true,
+    "alt": "Illustrative photo of a plumber clearing a bathroom sink drain with a drain-cleaning machine"
+  },
+  "underSinkRepair": {
+    "remote": "",
+    "local": "underSinkRepair.webp",
+    "localOnly": true,
+    "alt": "Illustrative photo of a plumber repairing pipework beneath a kitchen sink"
+  },
+  "faucetRepair": {
+    "remote": "",
+    "local": "faucet-repair.webp",
+    "localOnly": true,
+    "alt": "Illustrative image of a Danika-branded plumber repairing the water connections beneath a modern kitchen sink"
+  },
+  "pipeRepair": {
+    "remote": "",
+    "local": "pipe-repair.webp",
+    "localOnly": true,
+    "alt": "Illustrative close-up of a plumber servicing a residential sink drain and P-trap connection"
+  },
+  "electricalOutletTesting": {
+    "remote": "",
+    "local": "electrical-outlet-testing.webp",
+    "localOnly": true,
+    "alt": "Illustrative image of an electrician testing a residential wall outlet with a digital multimeter"
+  },
+  "toiletRepair": {
+    "remote": "",
+    "local": "toilet-repair.webp",
+    "localOnly": true,
+    "alt": "Illustrative view inside a residential toilet tank showing the flush and fill mechanism"
+  },
+  "crawlspaceFlooding": {
+    "remote": "",
+    "local": "crawlspace-flooding.webp",
+    "localOnly": true,
+    "alt": "Illustrative photo of standing water and moisture in a residential crawl space"
+  },
+  "waterHeaterConnection": {
+    "remote": "",
+    "local": "water-heater-connection.webp",
+    "localOnly": true,
+    "alt": "Illustrative close-up of a water heater pipe connection with visible moisture bubbles"
+  },
+  "faucetDrip": {
+    "remote": "",
+    "local": "faucet-drip.webp",
+    "localOnly": true,
+    "alt": "Illustrative close-up of a kitchen faucet dripping water into a sink"
+  },
+  "waterHeaterFlushing": {
+    "remote": "",
+    "local": "water-heater-flushing.webp",
+    "localOnly": true,
+    "alt": "Illustrative plumber flushing sediment from a tank water heater"
+  },
+  "cloggedSinkDrain": {
+    "remote": "",
+    "local": "clogged-sink-drain.webp",
+    "localOnly": true,
+    "alt": "Illustrative close-up of debris obstructing a bathroom sink drain"
+  },
+  "mainWaterValveMeter": {
+    "remote": "",
+    "local": "main-water-valve-meter.webp",
+    "localOnly": true,
+    "alt": "Illustrative main water line shutoff valve and residential water meter"
+  },
+  "crawlspacePipeLeak": {
+    "remote": "",
+    "local": "crawlspace-pipe-leak.webp",
+    "localOnly": true,
+    "alt": "Illustrative leaking copper pipe in a residential crawl space"
+  },
+  "laundryDrainOverflow": {
+    "remote": "",
+    "local": "laundry-drain-overflow.webp",
+    "localOnly": true,
+    "alt": "Illustrative laundry drain standpipe overflowing beside a washing machine"
+  },
+  "drainCleaningHose": {
+    "remote": "",
+    "local": "drain-cleaning-hose.webp",
+    "localOnly": true,
+    "alt": "Illustrative close-up of a kitchen sink drain being cleared with a flexible drain-cleaning hose"
+  },
+  "sumpPumpBasin": {
+    "remote": "",
+    "local": "sump-pump-basin.webp",
+    "localOnly": true,
+    "alt": "Illustrative sump pump operating in a residential sump basin"
+  },
+  "floorDrain": {
+    "remote": "",
+    "local": "floor-drain.webp",
+    "localOnly": true,
+    "alt": "Illustrative close-up of a residential tiled floor drain"
+  },
+  "frozenPipeRepair": {
+    "remote": "",
+    "local": "frozen-pipe-repair.webp",
+    "localOnly": true,
+    "alt": "Illustrative plumber inspecting a frost-covered pipe in a residential crawl space"
+  },
+  "drainCleaningTechnician": {
+    "remote": "",
+    "local": "drain-cleaning-technician.webp",
+    "localOnly": true,
+    "alt": "A Danika plumber using a powered drain-cleaning machine beneath a kitchen sink"
+  },
+  "waterHeaterTechnician": {
+    "remote": "",
+    "local": "water-heater-technician.webp",
+    "localOnly": true,
+    "alt": "A Danika plumber inspecting a residential tank water heater"
+  },
+  "leakDetectionTechnician": {
+    "remote": "",
+    "local": "leak-detection-moisture-meter.webp",
+    "localOnly": true,
+    "alt": "A Danika plumber checking a wall for hidden moisture with a digital moisture meter"
+  },
+  "evChargerTechnician": {
+    "remote": "",
+    "local": "ev-charger-installation.webp",
+    "localOnly": true,
+    "alt": "A Danika electrician installing a home electric vehicle charging unit in a garage"
+  },
+  "electricalPanelInspection": {
+    "remote": "",
+    "local": "electrical-panel-inspection.webp",
+    "localOnly": true,
+    "alt": "A Danika electrician inspecting a residential electrical breaker panel"
+  },
+  "underSinkPipeRepair": {
+    "remote": "",
+    "local": "under-sink-pipe-repair.webp",
+    "localOnly": true,
+    "alt": "A Danika plumber connecting PEX water lines beneath a kitchen sink"
+  },
+  "electricalOutletTestingNew": {
+    "remote": "",
+    "local": "electrical-outlet-testing-new.webp",
+    "localOnly": true,
+    "alt": "A Danika electrician testing a residential wall outlet with a digital multimeter"
+  },
+  "electricalPanelService": {
+    "remote": "",
+    "local": "electrical-panel-service.webp",
+    "localOnly": true,
+    "alt": "A Danika electrician servicing a residential breaker panel"
+  },
+  "drainCleaningMachine": {
+    "remote": "",
+    "local": "additional/drain-cleaning-machine.webp",
+    "localOnly": true,
+    "alt": "Illustrative image: a Danika plumber operating a powered drain-cleaning machine during a residential drain service."
+  },
+  "drainCableCleaning": {
+    "remote": "",
+    "local": "additional/drain-cable-cleaning.webp",
+    "localOnly": true,
+    "alt": "Illustrative image: a Danika plumber using a drain-cleaning cable at a floor drain."
+  },
+  "floorDrainService": {
+    "remote": "",
+    "local": "additional/floor-drain-service.webp",
+    "localOnly": true,
+    "alt": "Illustrative image: a Danika plumber feeding a drain-cleaning cable into a residential floor drain."
+  },
+  "crawlspacePipeInspection": {
+    "remote": "",
+    "local": "additional/crawlspace-pipe-inspection.webp",
+    "localOnly": true,
+    "alt": "Illustrative image: a Danika plumber inspecting exposed water piping in a crawl space."
+  },
+  "pexPipeConnection": {
+    "remote": "",
+    "local": "additional/pex-pipe-connection.webp",
+    "localOnly": true,
+    "alt": "Illustrative image: a Danika plumber making a PEX-to-copper pipe connection."
+  },
+  "wallMoistureDetection": {
+    "remote": "",
+    "local": "additional/wall-moisture-detection.webp",
+    "localOnly": true,
+    "alt": "Illustrative image: a Danika plumber checking a wall for moisture with a digital meter."
+  },
+  "activePipeLeakRepair": {
+    "remote": "",
+    "local": "additional/active-pipe-leak-repair.webp",
+    "localOnly": true,
+    "alt": "Illustrative image: a Danika plumber working on a leaking residential pipe."
+  },
+  "waterHeaterServiceInstall": {
+    "remote": "",
+    "local": "additional/water-heater-service-install.webp",
+    "localOnly": true,
+    "alt": "Illustrative image: a Danika plumber servicing a residential tank water heater."
+  },
+  "waterHeaterEquipment": {
+    "remote": "",
+    "local": "additional/water-heater-equipment.webp",
+    "localOnly": true,
+    "alt": "Illustrative image: a residential tank water heater and its copper pipe connections."
+  },
+  "waterHeaterMaintenance": {
+    "remote": "",
+    "local": "additional/water-heater-maintenance.webp",
+    "localOnly": true,
+    "alt": "Illustrative image: a Danika plumber maintaining a residential tank water heater."
+  },
+  "electricalPanelTesting": {
+    "remote": "",
+    "local": "additional/electrical-panel-testing.webp",
+    "localOnly": true,
+    "alt": "Illustrative image: a Danika electrician testing a residential electrical panel."
+  }
+}

@@ -1,0 +1,378 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/bricolage-grotesque/wdth.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Danika brand palette: the ONLY place colour values live (space-separated RGB channels for Tailwind alpha support).
+       Brick red + deep brick + warm cream + white + warm grey. Hex equivalents in comments. */
+    --c-primary: 143 51 40;          /* #8F3328 primary brick red: header, CTAs, accents, links */
+    --c-primary-dark: 112 40 32;     /* #702820 deep brick: headings, body text, footer, hover/pressed */
+    --c-gold: 233 191 21;            /* #E9BF15 the logo's gold spark: used only as the single fill accent inside the "Why Danika" icons */
+    --c-background: 245 242 239;     /* #F5F2EF warm grey: page + alternating section backgrounds */
+    --c-surface: 255 255 255;        /* #FFFFFF cards, forms, menus */
+    --c-surface-muted: 233 226 218;  /* #E9E2DA warm grey: borders, dividers, input outlines */
+    --c-text: 112 40 32;             /* = deep brick */
+    --c-text-secondary: 118 91 84;   /* #765B54 supporting text only (5.6:1 on cream, 6.2:1 on white) */
+    --c-border: 233 226 218;         /* = warm grey */
+    --c-error: 179 38 30;            /* #B3261E semantic validation error only (6.9:1 on white) */
+    /* Shared corner radius for every button, field, card, menu and widget (see tailwind.config.ts). */
+    --ui-radius: 8px;
+    /* Sticky header bar height: the single source for the bar, the drawer offset and anchor scroll offsets. */
+    --header-shrink: 8px;         /* how much the bar gets shorter once the page is scrolled (see .header-shell) */
+    --logo-shrink: .88;           /* logo scale while the bar is shrunk */
+    --header-h: 4rem;             /* 64px on phones, 80px from 768px, 96px from 1100px */
+    /* Page content width: the single source for `.container-x` (and anything that must line up with its edge). Gutters are 1rem / 1.5rem / 2rem inside it. */
+    --container-max: 1240px;
+
+    /* MOTION SYSTEM: the only place animation values live. Tailwind (duration-*, ease-*, shadow-*) and the utilities
+       below all read these, so durations, easing, lift, reveal distance and stagger can never drift apart. */
+    --dur-fast: 150ms;            /* colour / tint changes */
+    --dur-base: 220ms;            /* hover lift, buttons, arrows, menus */
+    --dur-reveal: 600ms;          /* scroll reveal */
+    --dur-image: 700ms;           /* slow, calm image zoom */
+    --ease-out: cubic-bezier(.22, .61, .36, 1);
+    --reveal-y: 10px;             /* scroll-reveal travel */
+    --dur-scroll: 260ms;          /* scroll reveal of sections/cards (the hero's `rise` keeps --dur-reveal) */
+    --scroll-y: 20px;             /* scroll-reveal travel (the hero's `rise` keeps --reveal-y) */
+    --stagger: 60ms;              /* delay between siblings (see src/lib/motion.ts) */
+    --lift-sm: -1px;              /* buttons */
+    --lift: -2px;                 /* cards */
+    --nudge: 4px;                 /* arrow travel on hover */
+    --zoom: 1.03;                 /* image hover scale (1.03-1.05) */
+    --icon-zoom: 1.05;            /* custom illustration scale */
+  }
+  @media (min-width: 768px) { :root { --header-h: 5rem; --header-shrink: 10px; } }
+  @media (min-width: 1100px) { :root { --header-h: 6rem; --header-shrink: 12px; } }  /* 96px */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 1rem);   /* anchors land clear of the sticky header */
+    scrollbar-gutter: stable;     /* scroll-locking the page (open drawer) never shifts the layout */
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-base leading-relaxed text-fg antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading font-bold text-primary-dark;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    /* brick ring on light surfaces, white ring on brick surfaces (`.on-red`) */
+    outline: 3px solid rgb(var(--c-primary));
+    outline-offset: 2px;
+  }
+  .on-red :focus-visible { outline-color: #fff; }
+  .on-light :focus-visible { outline-color: rgb(var(--c-primary)); }   /* white panels inside a red ancestor (menus, drawer) */
+  ::selection { background: rgb(var(--c-primary)); color: #fff; }
+  /* Breadcrumb links: a comfortable tap area (about 30px tall) without moving anything. */
+  nav[aria-label='Breadcrumb'] a { display: inline-block; padding-block: .4rem; margin-block: -.4rem; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[var(--container-max)] px-4 sm:px-6 lg:px-8; }
+  /* Header bar: wider than the 1240px content column and with fluid gutters, so the logo and CTA sit closer to the screen edges
+     on large displays instead of floating in empty space (no max-width cap; gutters scale fluidly). Device safe-area insets are always respected. */
+  .header-bar {
+    margin-inline: auto; width: 100%; max-width: none;
+    padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
+  }
+  @media (min-width: 640px) { .header-bar { padding-inline: max(1.5rem, env(safe-area-inset-left, 0px)) max(1.5rem, env(safe-area-inset-right, 0px)); } }
+  @media (min-width: 1024px) { .header-bar { padding-inline: max(1.5rem, env(safe-area-inset-left, 0px)) max(1.5rem, env(safe-area-inset-right, 0px)); } }
+  @media (min-width: 1280px) { .header-bar { padding-inline: max(clamp(2rem, 3.5vw, 4.5rem), env(safe-area-inset-left, 0px)) max(clamp(2rem, 3.5vw, 4.5rem), env(safe-area-inset-right, 0px)); } }
+  /* One vertical rhythm for every band: 40px phones, ~54px tablet, 64px from 1024px up (fluid, no jumps), so laptops and desktops share the same 64px reference.
+     Every section uses it, with no per-section overrides. */
+  .section, .pad-y { padding-block: clamp(2.5rem, 1.54rem + 3.85vw, 4rem); }
+  /* Gap between a section's heading block and the content under it: 24px phones to 32px from 1024px up. One value for every band. */
+  .section-body { margin-top: clamp(1.5rem, 0.67rem + 2.08vw, 2rem); }
+  .eyebrow { @apply mb-3 inline-flex items-center gap-2.5 text-[0.8125rem] font-bold text-primary sm:text-sm; }
+  .eyebrow::before { content: ''; @apply h-1 w-7 bg-primary; }
+  /* On brick / deep-brick bands the bar would be brick-on-brick (invisible, yet it still indents the text), so it turns white there. */
+  :is(.bg-primary, .bg-primary-dark, .on-red) .eyebrow::before { background-color: rgb(255 255 255 / .85); }
+  .display { font-family: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif; font-stretch: 78%; font-weight: 800; line-height: .95; letter-spacing: -0.012em; text-wrap: balance; }
+  /* Type scale: h1 48-88px, h2 36-64px, h3 28-48px, h4 20-24px (row and card titles). */
+  .h1 { @apply display text-[clamp(3rem,10.5vw,5.5rem)]; }
+  /* Section title: the one h2 scale for every band (30px phones to 48px desktop), so hierarchy is identical down the page. */
+  .h2 { @apply display text-primary-dark; font-size: clamp(1.875rem, 1.3rem + 2.6vw, 3rem); line-height: 1.02; }
+  .h3 { @apply display text-primary-dark text-[clamp(1.75rem,1.2rem+2.2vw,3rem)]; }
+  .h3-compact { @apply display text-primary-dark text-[clamp(1.75rem,1.3rem+1.4vw,2.5rem)]; }
+  .h4 { @apply font-heading text-xl font-bold leading-tight sm:text-2xl; }
+  .lead { @apply mt-3 max-w-[38rem] text-base leading-relaxed text-fg-soft sm:text-[1.0625rem]; }
+  .blueprint { background-image: none; }
+  /* Hero scrim over the video. Lighter than before so the footage reads clearly; brick stays an accent, not the whole section.
+     Phones/tablets: a soft dark shade behind the headline block, then a fade to solid deep brick where the callback form starts.
+     From lg: the shade runs left to right (strong behind the headline and copy, nearly clear on the right), plus a short fade to
+     solid deep brick at the bottom so the hero continues straight into the next brick section. */
+  .hero-scrim { background-image:
+    linear-gradient(180deg, rgb(var(--c-primary-dark) / 0) 42%, rgb(var(--c-primary-dark) / .86) 80%, rgb(var(--c-primary-dark) / 1) 100%),
+    linear-gradient(180deg, rgb(34 12 9 / .66) 0%, rgb(34 12 9 / .56) 45%, rgb(34 12 9 / .44) 100%); }
+  @media (min-width: 1024px) { .hero-scrim { background-image:
+    linear-gradient(180deg, rgb(var(--c-primary-dark) / 0) 56%, rgb(var(--c-primary-dark) / .62) 82%, rgb(var(--c-primary-dark) / 1) 100%),
+    linear-gradient(90deg, rgb(34 12 9 / .78) 0%, rgb(34 12 9 / .62) 38%, rgb(34 12 9 / .22) 68%, rgb(34 12 9 / .06) 100%); } }
+  .card {
+    @apply rounded-card border border-line bg-white shadow-card;
+  }
+  .card-hover {
+    @apply transition duration-200 ease-out hover:shadow-lift hover:border-primary;
+    /* same lift as .motion-lift, from the shared token */
+  }
+  @media (hover: hover) { .card-hover:hover { transform: translateY(var(--lift)); }
+  }
+
+  /* ---- Motion utilities (all values come from the tokens in :root) ---- */
+  /* Hover lift for cards and buttons. Hover-capable pointers only, so touch screens never get a stuck lifted card. */
+  .motion-lift { transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out); }
+  @media (hover: hover) { .motion-lift:hover { transform: translateY(var(--lift)); } }
+  .motion-lift:active { transform: translateY(0) scale(.99); transition-duration: var(--dur-fast); }
+
+  /* Button: colour, a small lift and a soft pressed state. Arrows inside travel a few pixels. */
+  .btn-motion { transition: background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), filter var(--dur-base) var(--ease-out); }
+  @media (hover: hover) { .btn-motion:hover { transform: translateY(var(--lift-sm)); } }
+  .btn-motion:active { transform: translateY(0) scale(.98); transition-duration: var(--dur-fast); }
+  .btn-motion .lucide-arrow-right { transition: transform var(--dur-base) var(--ease-out); }
+  @media (hover: hover) { .btn-motion:hover .lucide-arrow-right { transform: translateX(var(--nudge)); } }
+  .btn-shadow { box-shadow: 0 1px 2px rgb(var(--c-primary-dark) / .16); }
+  @media (hover: hover) { .btn-shadow:hover { box-shadow: 0 2px 6px -1px rgb(var(--c-primary-dark) / .28); } }
+  .btn-shadow:active { box-shadow: 0 1px 2px rgb(var(--c-primary-dark) / .2); }
+
+  /* Any arrow inside a hovered link or button slides the same 4px (one rule, so new links stay consistent). Hover-capable pointers only. */
+  :is(a, button) .lucide-arrow-right { transition: transform var(--dur-base) var(--ease-out); }
+  @media (hover: hover) { :is(a, button):hover .lucide-arrow-right { transform: translateX(var(--nudge)); } }
+
+  /* Header: after the page is scrolled a little the bar gets slightly shorter, the logo follows, and the shadow appears (Header.tsx sets data-stuck).
+     The header's margin grows by exactly what the bar loses, so the page below never moves (no jump). Reverts at the top.
+     --header-cur is what the drawer measures from, so it always sits flush under the bar. */
+  .header-shell { --header-cur: var(--header-h); margin-bottom: 0; transition: box-shadow var(--dur-base) var(--ease-out), margin-bottom var(--dur-base) var(--ease-out); }
+  .header-shell[data-stuck] { --header-cur: calc(var(--header-h) - var(--header-shrink)); margin-bottom: var(--header-shrink); }
+  .header-bar { height: var(--header-cur); transition: height var(--dur-base) var(--ease-out); }
+  .header-logo { transform-origin: left center; transition: transform var(--dur-base) var(--ease-out); }
+  .header-shell[data-stuck] .header-logo { transform: scale(var(--logo-shrink)); }
+
+  /* Image zoom inside its own overflow-hidden frame: put .group on the card/frame, .img-zoom on the <img>. */
+  .img-zoom { transition: transform var(--dur-image) var(--ease-out); }
+  @media (hover: hover) { .group:hover .img-zoom { transform: scale(var(--zoom)); } }
+
+  /* Arrow that nudges when its .group parent is hovered or focused. */
+  .arrow-nudge { transition: transform var(--dur-base) var(--ease-out); }
+  @media (hover: hover) { .group:hover .arrow-nudge, .group:focus-visible .arrow-nudge { transform: translateX(var(--nudge)); } }
+
+  /* Card outline drawn as an overlay so a hover border never changes the card's size or layout. */
+  .card-outline::after { content: ''; position: absolute; inset: 0; z-index: 10; pointer-events: none; border-radius: inherit; border: 1px solid transparent; transition: border-color var(--dur-base) var(--ease-out); }
+  @media (hover: hover) { .card-outline:hover::after { border-color: rgb(var(--c-primary) / .65); } }
+  .card-outline:focus-visible::after { border-color: rgb(var(--c-primary) / .65); }
+
+  /* ---- Selective surface treatments (use on a section; adds depth behind its content, never changes its colour) ---- */
+  .surface { position: relative; isolation: isolate; }
+  .surface::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  /* Warm glow on cream: a whisper of terracotta from one corner. */
+  .surface-cream::before { background: none; }
+  /* Dark brown band: soft brick light from the top right plus a fine dot pattern that fades out toward the left. */
+  .surface-dark::before { background: none; }
+  /* Brick band: gentle highlight top left, deeper tone bottom right. */
+  .surface-red::before { background: none; }
+  /* Fine dot texture on white, only in the top right corner. */
+  .surface-dots::before { background: none; }
+
+  /* ---- Custom illustration interactions: artwork untouched, each icon moves in a way that suits what it draws ---- */
+  .svc-icon { overflow: visible; transition: transform var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out); }
+  .svc-icon .i-accent, .svc-icon .i-part { transition: transform var(--dur-base) var(--ease-out), stroke var(--dur-base) var(--ease-out); transform-box: fill-box; transform-origin: center; }
+  @media (hover: hover) {
+    .svc-card:hover .svc-icon, .svc-card:focus-visible .svc-icon { transform: scale(var(--icon-zoom)); color: rgb(255 255 255); }
+    .svc-card:hover .svc-icon .i-accent, .svc-card:focus-visible .svc-icon .i-accent { stroke: rgb(var(--c-background)); }
+    .svc-card:hover .svc-icon[data-icon='emergency-plumbing'] .i-accent { transform: translateY(1.2px); }
+    .svc-card:hover .svc-icon[data-icon='drain-cleaning'] .i-accent { transform: translateX(1.5px); }
+    .svc-card:hover .svc-icon[data-icon='water-heater'] .i-accent { transform: translateY(-1.2px); }
+    .svc-card:hover .svc-icon[data-icon='sewer-repair'] .i-accent { transform: translateX(-.8px); }
+    .svc-card:hover .svc-icon[data-icon='emergency-electrician'] { transform: scale(var(--icon-zoom)) rotate(-4deg); }
+    .svc-card:hover .svc-icon[data-icon='emergency-electrician'] .i-accent { transform: scale(1.15); }
+    .svc-card:hover .svc-icon[data-icon='electrical-repair'] .i-accent { transform: translateY(-.7px); }
+    .svc-card:hover .svc-icon[data-icon='panel-upgrade'] .i-accent { transform: translateY(.7px); }
+    .svc-card:hover .svc-icon[data-icon='ev-charger'] { transform: scale(var(--icon-zoom)) rotate(-3deg); }
+    .svc-card:hover .svc-icon[data-icon='ev-charger'] .i-accent { transform: scale(1.12); }
+  }
+  /* "Why Danika" feature cards. The lift sits on the inner card (the <li> wrapper owns the scroll-reveal transform), so the two never fight.
+     Transform and shadow only: no layout shift. Hover is limited to hover-capable pointers; touch gets a short pressed state via :active. */
+  .trust-item { transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out); -webkit-tap-highlight-color: transparent; }
+  /* Icon family: brand-red outline, one gold-filled element (see TrustIcon.tsx). Only the part that suits each drawing moves. */
+  .trust-icon { overflow: visible; stroke: rgb(var(--c-primary)); transform-origin: center; transition: transform var(--dur-base) var(--ease-out); }
+  .trust-icon .i-gold { fill: rgb(var(--c-gold)); }
+  .trust-icon .i-dot { fill: rgb(var(--c-primary)); stroke: none; }
+  .trust-icon .i-accent { transform-box: fill-box; transform-origin: center; transition: transform var(--dur-base) var(--ease-out); }
+  .trust-icon .i-check { stroke-dasharray: 1; }
+  @media (hover: hover) {
+    .trust-item:hover { transform: translateY(var(--lift)); box-shadow: theme('boxShadow.lift'); }
+  }
+  /* Touch feedback: a quick press-in that also plays the icon animation. */
+  .trust-item:active { transform: translateY(0) scale(.99); box-shadow: theme('boxShadow.card'); transition-duration: var(--dur-fast); }
+  @media (hover: hover) { .trust-item:hover .trust-icon, .trust-item:active .trust-icon { transform: scale(var(--icon-zoom)); } }
+  @media (hover: none) { .trust-item:active .trust-icon { transform: scale(var(--icon-zoom)); } }
+  /* House: the pin lifts a touch, as if lifted to mark the spot, and settles with a small overshoot. */
+  .trust-item:is(:hover, :active) .trust-icon[data-icon='local'] .i-accent { transform: translateY(-1.4px) scale(1.06); }
+  /* Seal: pops slightly, like a stamp landing on the estimate. */
+  .trust-item:is(:hover, :active) .trust-icon[data-icon='honest'] .i-accent { transform: scale(1.12); }
+  /* Spark: a quick charge, up and slightly out. */
+  .trust-item:is(:hover, :active) .trust-icon[data-icon='one-company'] .i-accent { transform: translate(.5px, -.7px) scale(1.08); }
+  /* Shield: stays put; the check is drawn in again, so it reads as "approved" rather than "flashing". */
+  .trust-item:is(:hover, :active) .trust-icon[data-icon='warranty'] .i-check { animation: trust-check-draw 420ms var(--ease-out) 60ms both; }
+  @keyframes trust-check-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+  /* Process steps ("From your first call to finished work"). The hover target is the <li> (it never moves), the lift sits on the
+     inner .process-body (node + text), so the pointer can never slip out from under a lifted step and flicker.
+     Transform and colour only: no layout shift. Hover is for hover-capable pointers; touch gets a short pressed state via :active. */
+  .process-step { -webkit-tap-highlight-color: transparent; }
+  .process-body { transition: transform var(--dur-base) var(--ease-out); will-change: transform; }
+  .process-node { transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out); }
+  .process-node .process-icon { transition: color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out); }
+  @media (hover: hover) {
+    .process-step:hover .process-body { transform: translateY(var(--lift)); }
+    .process-step:hover .process-node { background-color: rgb(var(--c-primary)); color: #fff; box-shadow: theme('boxShadow.lift'); }
+  }
+  /* Process line: draws once, step 1 -> 5, when the list first enters view (timings are set from the measured node positions in Timeline.tsx).
+     Before it runs, the .js class hides the line and dims the nodes; the end state is exactly the normal design, so no JS / reduced motion = fully lit.
+     Animations use `backwards` fill (they only supply the starting state), so the hover and press effects below keep working afterwards. */
+  .process-node::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+  .process-link::after { content: ''; position: absolute; inset: 0; background: rgb(var(--c-primary)); transform-origin: top; }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .process-list:not(.is-lit) .process-rail { transform: scaleX(0); }
+    .js .process-list:not(.is-lit) .process-link::after { transform: scaleY(0); }
+    .js .process-list:not(.is-lit) .process-node { opacity: .4; }
+    .js .process-list:not(.is-lit) .process-step:last-child .process-node { background-color: #fff; color: rgb(var(--c-primary)); }
+    .process-list.is-lit .process-rail { animation: process-rail var(--rail-dur, 1500ms) linear var(--rail-delay, 200ms) backwards; }
+    .process-list.is-lit .process-link::after { animation: process-seg var(--seg-dur, 300ms) linear var(--seg-delay, 200ms) backwards; }
+    .process-list.is-lit .process-node { animation: process-light 480ms var(--ease-out) var(--lit-delay, 200ms) backwards; }
+    .process-list.is-lit .process-step:last-child .process-node { animation-name: process-light-last; }
+    .process-list.is-lit .process-node::after { animation: process-glow 900ms var(--ease-out) var(--lit-delay, 200ms) backwards; }
+  }
+  @keyframes process-rail { from { transform: scaleX(0); } }
+  @keyframes process-seg { from { transform: scaleY(0); } }
+  @keyframes process-light { from { opacity: .4; } }
+  @keyframes process-light-last { from { opacity: .4; background-color: #fff; color: rgb(var(--c-primary)); } }
+  @keyframes process-glow { from { box-shadow: 0 0 0 0 rgb(var(--c-primary) / .28); } to { box-shadow: 0 0 0 12px rgb(var(--c-primary) / 0); } }
+  /* Touch: a quick press-in (smaller lift, same red fill) that releases when the finger lifts. */
+  @media (hover: none) {
+    .process-step:active .process-body { transform: translateY(var(--lift)); transition-duration: var(--dur-fast); }
+    .process-step:active .process-node { background-color: rgb(var(--c-primary)); color: #fff; transition-duration: var(--dur-fast); }
+  }
+}
+
+/* Scroll reveal: fade in with a short upward move. Only hidden when JS has flagged the document, so content never disappears without JS.
+   Opacity + transform only (no layout shift). <Reveal> adds .is-visible once, then stops observing. */
+.reveal { transition: opacity var(--dur-scroll) var(--ease-out), transform var(--dur-scroll) var(--ease-out); }
+.js .reveal:not(.is-visible) { opacity: 0; transform: translateY(var(--scroll-y)); will-change: opacity, transform; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js .reveal:not(.is-visible) { opacity: 1; transform: none; }
+  .reveal { transition-delay: 0s !important; }
+  /* Reduced motion = no movement at all: hover lifts, press scales, image zooms and arrow nudges stay still (colour changes remain). */
+  .motion-lift:hover, .motion-lift:active, .card-hover:hover, .btn-motion:hover, .btn-motion:active,
+  .group:hover .img-zoom, .group:hover .arrow-nudge, .btn-motion:hover .lucide-arrow-right,
+  .svc-card:hover .svc-icon, .svc-card:hover .svc-icon .i-accent,
+  .trust-item:hover, .trust-item:active, .trust-item:hover .trust-icon, .trust-item:active .trust-icon, .trust-item .trust-icon .i-accent,
+  .process-step:hover .process-body, .process-step:active .process-body { transform: none !important; }
+  .trust-item .trust-icon .i-check { animation: none !important; stroke-dashoffset: 0 !important; }
+  .rise { animation: none; opacity: 1; transform: none; }
+}
+
+/* ===== Testimonials carousel (src/components/Testimonials.tsx) =====
+   Steps one whole card at a time. Cards per view (--p) and the gap (--g) are the only responsive inputs: card width is
+   (viewport - gaps) / p, so every card is complete at every width and nothing can overflow. The track is moved by --i * (card + gap),
+   with --i set by the component. The viewport clips 0.5rem beyond the cards (less than the smallest gap), which leaves room for the card
+   shadow at the sides while the neighbouring card is still never visible. No edge fades. */
+.rv { --p: 1; --g: 1rem; --rv-ease: cubic-bezier(.45, .05, .2, 1); }
+@media (min-width: 640px) { .rv { --p: 2; --g: 1.25rem; } }
+@media (min-width: 1024px) { .rv { --p: 3; --g: 1.5rem; } }
+.rv-viewport { overflow: hidden; margin-inline: -0.5rem; padding-inline: 0.5rem; margin-block: -1.5rem; padding-block: 1.5rem; }  /* block padding/margin cancel out: room for the hover lift and shadow, same section height */
+.rv-track {
+  display: flex; gap: var(--g); width: 100%; will-change: transform;
+  transform: translate3d(calc(var(--i) * -1 * (((100% - (var(--p) - 1) * var(--g)) / var(--p)) + var(--g))), 0, 0);
+  transition: transform var(--rv-move, 560ms) var(--rv-ease);
+}
+.rv-track[data-snap] { transition: none; }
+.rv-slide { flex: 0 0 calc((100% - (var(--p) - 1) * var(--g)) / var(--p)); min-width: 0; display: flex; }
+.rv-figure {
+  display: flex; width: 100%; flex-direction: column; margin: 0; padding: 1.25rem 1.25rem 1.125rem;
+  background: rgb(var(--c-background)); border: 1px solid rgb(var(--c-border)); border-radius: var(--ui-radius);
+  box-shadow: 0 1px 2px rgb(var(--c-primary-dark) / .06), 0 6px 14px -10px rgb(var(--c-primary-dark) / .18);
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+}
+@media (min-width: 640px) { .rv-figure { padding: 1.375rem 1.5rem 1.25rem; } }
+/* Hover (mouse only): rise slightly with a soft shadow. Transform and shadow only, so size and layout never change. */
+@media (hover: hover) and (pointer: fine) {
+  .rv-slide:hover .rv-figure { transform: translate3d(0, var(--lift), 0); border-color: rgb(var(--c-primary) / .28); box-shadow: theme('boxShadow.lift'); }
+}
+
+/* Position dots: the only controls. Small and quiet; the 24px button is the touch target, the dot inside is 7px. */
+.rv-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; margin-top: 1rem; }
+.rv-dot { display: grid; place-items: center; height: 1.5rem; width: 1.5rem; border-radius: 9999px; }
+.rv-dot span { display: block; height: .4375rem; width: .4375rem; border-radius: 9999px; background: rgb(var(--c-primary) / .25); transition: background-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out); }
+.rv-dot:hover span { background: rgb(var(--c-primary) / .55); }
+.rv-dot[aria-current] span { background: rgb(var(--c-primary)); transform: scale(1.25); }
+
+/* Reduced motion: no autoplay, no sliding, no repeated cards. Every review once, in a plain readable grid (the dots would do nothing, so they go). */
+@media (prefers-reduced-motion: reduce) {
+  .rv-viewport { overflow: visible; margin-inline: 0; padding-inline: 0; }
+  .rv-track { display: grid; grid-template-columns: repeat(var(--p), minmax(0, 1fr)); transform: none; transition: none; will-change: auto; }
+  .rv-slide { flex: initial; }
+  .rv-slide[data-clone], .rv-dots { display: none; }
+  .rv-slide:hover .rv-figure { transform: none; }
+}
+
+/* One orchestrated moment: hero entrance */
+@keyframes rise { from { opacity: 0; transform: translateY(var(--reveal-y)); } to { opacity: 1; transform: none; } }
+.rise { animation: rise var(--dur-reveal) var(--ease-out) both; }
+
+/* Floating call bar / help widget step aside while the contact section is on screen, so they never cover form controls. */
+.float-cta { transition: opacity .2s ease, visibility .2s; }
+html[data-contact-visible] .float-cta { opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* Mobile bottom action bar (src/components/MobileActionBar.tsx). --action-bar-h = 52px buttons + 16px padding, safe area added on top.
+   Below lg the page reserves that space so the footer, its links and the last content are never hidden behind the bar,
+   and keyboard / anchor scrolling stops short of it. From lg the bar is not rendered visibly, so nothing is reserved. */
+:root { --action-bar-h: 4.25rem; }
+@media (max-width: 1023.98px) {
+  html { scroll-padding-bottom: calc(var(--action-bar-h) + env(safe-area-inset-bottom, 0px) + 0.5rem); }
+  body { padding-bottom: calc(var(--action-bar-h) + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ---- Trust Pulse (src/components/TrustBar.tsx + TrustPulse.tsx) ----
+   One sequence, played once when the strip first enters the viewport (TrustPulse adds .is-live):
+   statistics fade-and-slide in one after another (and count up) -> the brick-red line draws left to right with the spark on its tip -> credentials stagger in.
+   Transform + opacity only. The spark and line share one duration and easing, so the spark always sits exactly on the drawn edge.
+   Content is only hidden when JS is running AND motion is allowed; otherwise everything is simply shown, and the spark never appears. */
+.tp-spark { opacity: 0; transform: translate(50%, -50%); }
+@keyframes tp-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes tp-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes tp-travel { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes tp-spark-life { 0% { opacity: 0; } 10% { opacity: 1; } 84% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .tp:not(.is-live) :is(.tp-stat, .tp-cred) { opacity: 0; }
+  .js .tp:not(.is-live) .tp-rule { transform: scaleX(0); }
+  .tp.is-live .tp-stat { animation: tp-rise 520ms var(--ease-out) both; animation-delay: calc(140ms + var(--i) * 170ms); }
+  .tp.is-live .tp-rule { animation: tp-draw 800ms cubic-bezier(.65, 0, .35, 1) 450ms both; }
+  .tp.is-live .tp-spark-run { animation: tp-travel 800ms cubic-bezier(.65, 0, .35, 1) 450ms both; }
+  .tp.is-live .tp-spark { animation: tp-spark-life 800ms linear 450ms both; }
+  .tp.is-live .tp-cred { animation: tp-rise 420ms var(--ease-out) both; animation-delay: calc(800ms + var(--i) * 80ms); }
+}
+
+/* Hero background video: never show a native player affordance (iOS start-playback glyph, Chrome/Safari control panel). Decoration only. */
+.hero-video::-webkit-media-controls,
+.hero-video::-webkit-media-controls-panel,
+.hero-video::-webkit-media-controls-start-playback-button,
+.hero-video::-webkit-media-controls-overlay-play-button,
+.hero-video::-webkit-media-controls-enclosure { display: none !important; -webkit-appearance: none; opacity: 0 !important; pointer-events: none !important; }
